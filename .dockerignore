@@ -1,0 +1,11 @@
+.venv
+__pycache__
+.pytest_cache
+*.db
+.env
+.git
+tests
+data
+verification
+*.zip
+erl_crash.dump
