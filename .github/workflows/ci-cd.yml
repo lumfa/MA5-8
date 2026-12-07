@@ -1,0 +1,68 @@
+name: Courses platform CI-CD
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: courses-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r requirements-verified.txt
+      - run: python -m pytest tests pr5/test_lab.py -q --junitxml=test-results.xml
+      - run: python tests/smoke_http.py
+      - run: python tests/smoke_four.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: test-results
+          path: test-results.xml
+  containers:
+    needs: tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r requirements-verified.txt
+      - run: docker compose up -d --build --wait
+      - run: docker compose exec -T -e DEMO_PASSWORD=DemoPassword123! users-service python -m services.seed
+      - run: python tests/check_compose.py
+      - run: docker compose -f compose.pr5.yaml up -d --wait
+      - run: python -m pytest pr5/test_broker_live.py -v
+        env:
+          RUN_RABBITMQ_TESTS: '1'
+      - if: always()
+        run: |
+          docker compose down -v
+          docker compose -f compose.pr5.yaml down -v
+  delivery:
+    needs: containers
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && vars.ENABLE_DELIVERY == 'true'
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        service: [users, courses, orders, access]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: docker/login-action@v3
+        with:
+          username: ${{ secrets.DOCKERHUB_USERNAME }}
+          password: ${{ secrets.DOCKERHUB_TOKEN }}
+      - uses: docker/setup-buildx-action@v3
+      - uses: docker/build-push-action@v6
+        with:
+          context: .
+          push: true
+          build-args: SERVICE=${{ matrix.service }}
+          tags: ${{ secrets.DOCKERHUB_USERNAME }}/course-platform-${{ matrix.service }}:${{ github.sha }}
