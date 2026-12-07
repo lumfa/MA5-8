@@ -1,0 +1,17 @@
+$ python -m pr5.lab publish topic --prefix m1945132 --key course.published --message course.published
+CONFIRMED exchange=m1945132_topic_events routing_key=course.published
+$ python -m pr5.lab publish topic --prefix m1945132 --key payment.confirmed --message payment.confirmed
+CONFIRMED exchange=m1945132_topic_events routing_key=payment.confirmed
+$
+
+$ python -m pr5.lab consume topic --prefix m1945132 --subscriber catalog --bind "course.*"
+READY queue=m1945132_topic_catalog; Ctrl+C — остановка
+RECEIVED queue=m1945132_topic_catalog key=course.published event=7cee45cc-c939-4c2d-b7ec-78f14bb5ca43 redelivered=False sleep=0s message
+=course.published
+ACK queue=m1945132_topic_catalog
+
+$ python -m pr5.lab consume topic --prefix m1945132 --subscriber orders --bind "payment.#"
+READY queue=m1945132_topic_orders; Ctrl+C — остановка
+RECEIVED queue=m1945132_topic_orders key=payment.confirmed event=1937e90a-3799-4400-820a-322ba4091615 redelivered=False sleep=0s message
+=payment.confirmed
+ACK queue=m1945132_topic_orders

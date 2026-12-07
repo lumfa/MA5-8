@@ -1,0 +1,224 @@
+tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.quarantine'
+tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.provenance'
+tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.quarantine'
+tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.provenance'
+tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.quarantine'
+tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.provenance'
+tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.quarantine'
+tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.provenance'
+tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.quarantine'
+tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.provenance'
+tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.quarantine'
+tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.provenance'
+tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.quarantine'
+tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.provenance'
+tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.quarantine'
+tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.provenance'
+tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.provenance'
+tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.provenance'
+tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.quarantine'
+tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.provenance'
+tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.quarantine'
+tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.provenance'
+tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.provenance'
+tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.quarantine'
+tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.provenance'
+tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.provenance'
+tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.quarantine'
+tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.provenance'
+tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.quarantine'
+tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.provenance'
+tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.quarantine'
+tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.provenance'
+tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.quarantine'
+tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.provenance'
+SSH: colima-ma58, Linux aarch64
+Docker Compose version v5.1.4
+ Image courses-platform-users-service Building
+ Image courses-platform-courses-service Building
+ Image courses-platform-orders-service Building
+ Image courses-platform-access-service Building
+#1 [internal] load local bake definitions
+#1 reading from stdin 2.09kB done
+#1 DONE 0.0s
+
+#2 [users-service internal] load build definition from Dockerfile
+#2 transferring dockerfile: 403B done
+#2 DONE 0.0s
+
+#3 [access-service internal] load metadata for docker.io/library/python:3.12-slim
+#3 DONE 0.9s
+
+#4 [orders-service internal] load .dockerignore
+#4 transferring context: 132B done
+#4 DONE 0.0s
+
+#5 [users-service internal] load build context
+#5 transferring context: 27.37kB done
+#5 DONE 0.0s
+
+#6 [courses-service 1/5] FROM docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016
+#6 resolve docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016 done
+#6 DONE 0.0s
+
+#7 [orders-service 2/5] WORKDIR /app
+#7 CACHED
+
+#8 [orders-service 3/5] COPY requirements.txt requirements-verified.txt ./
+#8 CACHED
+
+#9 [users-service 4/5] RUN pip install --no-cache-dir -r requirements.txt -c requirements-verified.txt && useradd --create-home appuser && chown appuser:appuser /app
+#9 CACHED
+
+#10 [access-service 5/5] COPY services ./services
+#10 DONE 0.0s
+
+#11 [orders-service] exporting to image
+#11 exporting layers 0.0s done
+#11 exporting manifest sha256:c6338ed2900dd44035edfc3dc04271966100c6c46696f7607bca5203809122f3 done
+#11 exporting config sha256:bb254c71e48549260eb3b245c06451873312792c45e646722a147ab1e446d453 done
+#11 exporting attestation manifest sha256:c8b5b94b4ca2e9aac4e33c7898e2da63759557241621dcf0eec5ccb2acd6afce 0.0s done
+#11 exporting manifest list sha256:121235e7b6c166b95001c687e818cfe729d7ba95f6a59ab5f652daed22633636 done
+#11 naming to docker.io/library/courses-platform-orders-service:latest
+#11 naming to docker.io/library/courses-platform-orders-service:latest done
+#11 unpacking to docker.io/library/courses-platform-orders-service:latest 0.0s done
+#11 DONE 0.1s
+
+#12 [access-service] exporting to image
+#12 exporting layers 0.0s done
+#12 exporting manifest sha256:e528d6cac802a8dd43e58151d1cba1461f2bfc0e3291b62d47ec5d4f32f0281c done
+#12 exporting config sha256:0e62fb4f3d29ca502ac9e9b3dc5d6fa7ee75c60bc98564287326d85e07281567 done
+#12 exporting attestation manifest sha256:55808b54b0a975d547e00f6ac804c05620e324ec37f577654228da45da84639a 0.0s done
+#12 exporting manifest list sha256:e9ebcd9d192c7cd5ee55c76dd71838bd9adbbfaf56272f6ba1c77384ab030a5c done
+#12 naming to docker.io/library/courses-platform-access-service:latest done
+#12 unpacking to docker.io/library/courses-platform-access-service:latest done
+#12 DONE 0.1s
+
+#13 [courses-service] exporting to image
+#13 exporting layers 0.0s done
+#13 exporting manifest sha256:731c53e1620d22b8e29892d1e972769fa0a646a98f719f808f0c0dafb685bea1 0.0s done
+#13 exporting config sha256:e2f68417b8e4055760d83fb49b74caa09cbcbe898cffcdb354d439a9812e9bd6 done
+#13 exporting attestation manifest sha256:145ec4c29f10985a0e4460a1bab97bf84899adb4fdec9222199b397ab1720ec1 0.0s done
+#13 exporting manifest list sha256:867492526941d98247e715c2c0109e30fa62b6d4d7b8071bf95ca20a8647ccce done
+#13 naming to docker.io/library/courses-platform-courses-service:latest done
+#13 unpacking to docker.io/library/courses-platform-courses-service:latest 0.0s done
+#13 DONE 0.1s
+
+#14 [users-service] exporting to image
+#14 exporting layers 0.0s done
+#14 exporting manifest sha256:c0c4c44e5e994e81e18d8ccd7e855719f48c71360f665f2591c59e6a128f7331 done
+#14 exporting config sha256:44420eb917e32ca9a245fab711c8f3ba7d486b1df79c2685ce7573d3badbbae2 done
+#14 exporting attestation manifest sha256:481881780ad2f4164e8467b884d9e539d438aa0ded91960dc02804bd9871fbe6 0.0s done
+#14 exporting manifest list sha256:9cd1cade841bd8c18d1675d89ccfcb995a7ac5f1fc703a207bc4ecab03e288e4 done
+#14 naming to docker.io/library/courses-platform-users-service:latest done
+#14 unpacking to docker.io/library/courses-platform-users-service:latest 0.0s done
+#14 DONE 0.1s
+
+#15 [access-service] resolving provenance for metadata file
+#15 DONE 0.0s
+
+#16 [courses-service] resolving provenance for metadata file
+#16 DONE 0.0s
+
+#17 [orders-service] resolving provenance for metadata file
+#17 DONE 0.0s
+
+#18 [users-service] resolving provenance for metadata file
+#18 DONE 0.0s
+ Image courses-platform-users-service Built
+ Image courses-platform-courses-service Built
+ Image courses-platform-orders-service Built
+ Image courses-platform-access-service Built
+ Container courses-platform-postgres-1 Recreate
+ Container courses-platform-postgres-1 Recreated
+ Container courses-platform-users-service-1 Recreate
+ Container courses-platform-users-service-1 Recreated
+ Container courses-platform-courses-service-1 Recreate
+ Container courses-platform-courses-service-1 Recreated
+ Container courses-platform-orders-service-1 Recreate
+ Container courses-platform-orders-service-1 Recreated
+ Container courses-platform-access-service-1 Recreate
+ Container courses-platform-access-service-1 Recreated
+ Container courses-platform-postgres-1 Starting
+ Container courses-platform-postgres-1 Started
+ Container courses-platform-postgres-1 Waiting
+ Container courses-platform-postgres-1 Healthy
+ Container courses-platform-users-service-1 Starting
+ Container courses-platform-users-service-1 Started
+ Container courses-platform-users-service-1 Waiting
+ Container courses-platform-postgres-1 Waiting
+ Container courses-platform-postgres-1 Healthy
+ Container courses-platform-users-service-1 Healthy
+ Container courses-platform-courses-service-1 Starting
+ Container courses-platform-courses-service-1 Started
+ Container courses-platform-courses-service-1 Waiting
+ Container courses-platform-courses-service-1 Healthy
+ Container courses-platform-orders-service-1 Starting
+ Container courses-platform-orders-service-1 Started
+ Container courses-platform-orders-service-1 Waiting
+ Container courses-platform-orders-service-1 Healthy
+ Container courses-platform-access-service-1 Starting
+ Container courses-platform-access-service-1 Started
+ Container courses-platform-orders-service-1 Waiting
+ Container courses-platform-access-service-1 Waiting
+ Container courses-platform-postgres-1 Waiting
+ Container courses-platform-users-service-1 Waiting
+ Container courses-platform-courses-service-1 Waiting
+ Container courses-platform-courses-service-1 Healthy
+ Container courses-platform-users-service-1 Healthy
+ Container courses-platform-postgres-1 Healthy
+ Container courses-platform-orders-service-1 Healthy
+ Container courses-platform-access-service-1 Healthy
+Демонстрационные аккаунты подготовлены; существующие аккаунты не изменены
+SERVICE           <no value>   PORTS
+access-service    healthy      127.0.0.1:8004->8000/tcp
+courses-service   healthy      127.0.0.1:8002->8000/tcp
+orders-service    healthy      127.0.0.1:8003->8000/tcp
+postgres          healthy      5432/tcp
+users-service     healthy      127.0.0.1:8001->8000/tcp
+Задворная В. Д. | Пользователи и курсы
+GET :8001/health -> 200
+GET :8002/health -> 200
+GET :8003/health -> 200
+GET :8004/health -> 200
+POST :8001/api/users/login -> 200
+GET :8001/api/users/me -> 200
+POST :8001/api/users/login -> 200
+POST :8002/api/courses -> 201
+POST :8002/api/courses/9fb0ec21-6b89-4914-8723-03aacb6b46a7/publish -> 403
+POST :8002/api/courses/9fb0ec21-6b89-4914-8723-03aacb6b46a7/submit -> 200
+9fb0ec21-6b89-4914-8723-03aacb6b46a7 pending_moderation
+POST :8002/api/courses/9fb0ec21-6b89-4914-8723-03aacb6b46a7/publish -> 200
+9fb0ec21-6b89-4914-8723-03aacb6b46a7 published
+GET :8002/api/courses?limit=100&offset=0 -> 200
+POST :8002/api/courses -> 201
+POST :8002/api/courses/b6671e88-333d-4e9d-b3d1-a3c397e28591/publish -> 403
+POST :8002/api/courses/b6671e88-333d-4e9d-b3d1-a3c397e28591/submit -> 200
+b6671e88-333d-4e9d-b3d1-a3c397e28591 pending_moderation
+POST :8002/api/courses/b6671e88-333d-4e9d-b3d1-a3c397e28591/publish -> 200
+b6671e88-333d-4e9d-b3d1-a3c397e28591 published
+GET :8002/api/courses?limit=100&offset=0 -> 200
+PASS users + courses: 9fb0ec21-6b89-4914-8723-03aacb6b46a7 b6671e88-333d-4e9d-b3d1-a3c397e28591
+Цибизов М. А. | Заказы и доступ
+GET :8001/health -> 200
+GET :8002/health -> 200
+GET :8003/health -> 200
+GET :8004/health -> 200
+POST :8001/api/users/login -> 200
+POST :8001/api/users/register -> 201
+POST :8001/api/users/confirm-email -> 200
+POST :8001/api/users/login -> 200
+POST :8003/api/orders -> 201
+35617b24-ce20-4a76-a223-630492d28f17 1990.00 RUB awaiting_payment
+POST :8004/api/access/orders/35617b24-ce20-4a76-a223-630492d28f17 -> 409
+POST :8003/api/orders/35617b24-ce20-4a76-a223-630492d28f17/demo-confirm -> 200
+POST :8004/api/access/orders/35617b24-ce20-4a76-a223-630492d28f17 -> 200
+POST :8003/api/orders -> 201
+2e336b64-0467-493a-94da-d514ef68b3f0 0.00 RUB free
+POST :8004/api/access/orders/2e336b64-0467-493a-94da-d514ef68b3f0 -> 200
+GET :8004/api/access -> 200
+PASS orders + access: 9fb0ec21-6b89-4914-8723-03aacb6b46a7 b6671e88-333d-4e9d-b3d1-a3c397e28591
+Внутренние HTTP-запросы к профилю, карточке курса и заказу:
+INFO:     172.18.0.6:43388 - "GET /api/users/me HTTP/1.1" 200 OK
+INFO:     172.18.0.5:37896 - "GET /api/courses/b6671e88-333d-4e9d-b3d1-a3c397e28591 HTTP/1.1" 200 OK
+INFO:     172.18.0.6:35720 - "GET /api/orders/2e336b64-0467-493a-94da-d514ef68b3f0 HTTP/1.1" 200 OK

@@ -1,0 +1,14 @@
+Демонстрационные аккаунты подготовлены; существующие аккаунты не изменены
+{
+  "result": "PASS",
+  "transport": "real HTTP, two uvicorn processes",
+  "database": "two isolated SQLite databases",
+  "checks": [
+    "author identity over HTTP",
+    "private draft visibility",
+    "foreign author denied",
+    "moderator publication",
+    "public catalog",
+    "users outage -> 503"
+  ]
+}

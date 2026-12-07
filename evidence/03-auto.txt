@@ -1,0 +1,14 @@
+$ python -m pr5.lab publish auto-delete --prefix a1945132 --message lesson-1945132
+CONFIRMED exchange=(default) routing_key=a1945132
+$ /private/tmp/ma58broker/queues
+name messages_ready consumers
+name    messages_ready  consumers
+a1945132        0       1
+d1945132        0       0
+d1861281        0       0
+$
+
+$ python -m pr5.lab consume auto-delete --prefix a1945132
+READY queue=a1945132; Ctrl+C — остановка
+RECEIVED queue=a1945132 key=a1945132 event=19283e01-d894-4111-8353-e670e811f531 redelivered=False sleep=0s message=lesson-1945132
+ACK queue=a1945132

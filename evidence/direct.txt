@@ -1,0 +1,17 @@
+$ python -m pr5.lab publish direct --prefix m1945132 --key payment.confirmed --message payment.confirmed
+CONFIRMED exchange=m1945132_direct_events routing_key=payment.confirmed
+$ python -m pr5.lab publish direct --prefix m1945132 --key refund.approved --message refund.approved
+CONFIRMED exchange=m1945132_direct_events routing_key=refund.approved
+$
+
+$ python -m pr5.lab consume direct --prefix m1945132 --subscriber access --bind "payment.confirmed"
+READY queue=m1945132_direct_access; Ctrl+C — остановка
+RECEIVED queue=m1945132_direct_access key=payment.confirmed event=ffdcaeb3-9206-4191-8ff0-4bcc141f8e3f redelivered=False sleep=0s messag
+e=payment.confirmed
+ACK queue=m1945132_direct_access
+
+$ python -m pr5.lab consume direct --prefix m1945132 --subscriber payments --bind "refund.approved"
+READY queue=m1945132_direct_payments; Ctrl+C — остановка
+RECEIVED queue=m1945132_direct_payments key=refund.approved event=b8370ea7-a44d-4970-97b5-4f9d6ef55b6c redelivered=False sleep=0s messag
+e=refund.approved
+ACK queue=m1945132_direct_payments

@@ -1,0 +1,262 @@
++ /private/tmp/ma58-fix-env/bin/python -m pip check
+No broken requirements found.
++ /private/tmp/ma58-fix-env/bin/python -m pytest tests pr5/test_lab.py -q
+......................................                                   [100%]
+=============================== warnings summary ===============================
+../../../../../../../private/tmp/ma58-fix-env/lib/python3.13/site-packages/starlette/testclient.py:37
+  /private/tmp/ma58-fix-env/lib/python3.13/site-packages/starlette/testclient.py:37: DeprecationWarning: The anyio.abc.BlockingPortal alias is deprecated, use anyio.from_thread.BlockingPortal instead.
+    _PortalFactoryType = typing.Callable[[], typing.ContextManager[anyio.abc.BlockingPortal]]
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+38 passed, 1 warning in 0.95s
++ /private/tmp/ma58-fix-env/bin/python tests/smoke_http.py
+Демонстрационные аккаунты подготовлены; существующие аккаунты не изменены
+{
+  "result": "PASS",
+  "transport": "real HTTP, two uvicorn processes",
+  "database": "two isolated SQLite databases",
+  "checks": [
+    "author identity over HTTP",
+    "private draft visibility",
+    "foreign author denied",
+    "moderator publication",
+    "public catalog",
+    "users outage -> 503"
+  ]
+}
++ /private/tmp/ma58-fix-env/bin/python tests/smoke_four.py
+Демонстрационные аккаунты подготовлены; существующие аккаунты не изменены
+GET :8001/health -> 200
+GET :8002/health -> 200
+GET :8003/health -> 200
+GET :8004/health -> 200
+POST :8001/api/users/login -> 200
+GET :8001/api/users/me -> 200
+POST :8001/api/users/login -> 200
+POST :8002/api/courses -> 201
+POST :8002/api/courses/5242e3f7-24c1-4a38-9640-85047c258546/publish -> 403
+POST :8002/api/courses/5242e3f7-24c1-4a38-9640-85047c258546/submit -> 200
+5242e3f7-24c1-4a38-9640-85047c258546 pending_moderation
+POST :8002/api/courses/5242e3f7-24c1-4a38-9640-85047c258546/publish -> 200
+5242e3f7-24c1-4a38-9640-85047c258546 published
+GET :8002/api/courses?limit=100&offset=0 -> 200
+POST :8002/api/courses -> 201
+POST :8002/api/courses/ecacbf55-f960-4143-aae5-3d203cbeb7dd/publish -> 403
+POST :8002/api/courses/ecacbf55-f960-4143-aae5-3d203cbeb7dd/submit -> 200
+ecacbf55-f960-4143-aae5-3d203cbeb7dd pending_moderation
+POST :8002/api/courses/ecacbf55-f960-4143-aae5-3d203cbeb7dd/publish -> 200
+ecacbf55-f960-4143-aae5-3d203cbeb7dd published
+GET :8002/api/courses?limit=100&offset=0 -> 200
+PASS users + courses: 5242e3f7-24c1-4a38-9640-85047c258546 ecacbf55-f960-4143-aae5-3d203cbeb7dd
+POST :8001/api/users/login -> 200
+POST :8001/api/users/register -> 201
+POST :8001/api/users/confirm-email -> 200
+POST :8001/api/users/login -> 200
+POST :8003/api/orders -> 201
+26abb664-6c64-4bb4-a02d-7371ed6ba947 1990.00 RUB awaiting_payment
+POST :8004/api/access/orders/26abb664-6c64-4bb4-a02d-7371ed6ba947 -> 409
+POST :8003/api/orders/26abb664-6c64-4bb4-a02d-7371ed6ba947/demo-confirm -> 200
+POST :8004/api/access/orders/26abb664-6c64-4bb4-a02d-7371ed6ba947 -> 200
+POST :8003/api/orders -> 201
+5a62f0c1-1d93-401a-be10-e735fb0c3c30 0.00 RUB free
+POST :8004/api/access/orders/5a62f0c1-1d93-401a-be10-e735fb0c3c30 -> 200
+GET :8004/api/access -> 200
+PASS orders + access: 5242e3f7-24c1-4a38-9640-85047c258546 ecacbf55-f960-4143-aae5-3d203cbeb7dd
++ docker compose up -d --build --wait
+#1 [internal] load local bake definitions
+#1 reading from stdin 2.47kB done
+#1 DONE 0.0s
+
+#2 [orders-service internal] load build definition from Dockerfile
+#2 transferring dockerfile: 403B done
+#2 DONE 0.0s
+
+#3 [courses-service internal] load metadata for docker.io/library/python:3.12-slim
+#3 DONE 2.8s
+
+#4 [orders-service internal] load .dockerignore
+#4 transferring context: 132B done
+#4 DONE 0.0s
+
+#5 [access-service internal] load build context
+#5 transferring context: 62.88kB done
+#5 DONE 0.0s
+
+#6 [access-service 1/5] FROM docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016
+#6 resolve docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016 0.0s done
+#6 DONE 0.0s
+
+#7 [users-service 2/5] WORKDIR /app
+#7 CACHED
+
+#8 [users-service 3/5] COPY requirements.txt requirements-verified.txt ./
+#8 CACHED
+
+#9 [orders-service 4/5] RUN pip install --no-cache-dir -r requirements.txt -c requirements-verified.txt && useradd --create-home appuser && chown appuser:appuser /app
+#9 CACHED
+
+#10 [access-service 5/5] COPY services ./services
+#10 DONE 0.0s
+
+#11 [users-service] exporting to image
+#11 exporting layers 0.0s done
+#11 exporting manifest sha256:88d6445f48ce56897a94377b0e4d82442136433253c7436f7ebd298555a17049 done
+#11 exporting config sha256:3701b4f7bd6a84f0ecf255dfe3fab084799e5d0c4da6715a75ebb18c4b52ecf5 done
+#11 exporting attestation manifest sha256:a5dcbdf8e5b9a9b3d81f2026f95974cfb52010dc4c8df34cfbecd81df0251bd3 0.0s done
+#11 exporting manifest list sha256:1c9f14514071fab86fc532d8764c4b70a63b8909bc7c9fc51b3f74b7bd70f060
+#11 exporting manifest list sha256:1c9f14514071fab86fc532d8764c4b70a63b8909bc7c9fc51b3f74b7bd70f060 done
+#11 naming to docker.io/library/courses-platform-users-service:latest done
+#11 unpacking to docker.io/library/courses-platform-users-service:latest 0.0s done
+#11 DONE 0.1s
+
+#12 [access-service] exporting to image
+#12 exporting layers 0.0s done
+#12 exporting manifest sha256:87b99007d24f895d538ead0d71c4bde010dfe48b5b97b4c40682571858adb847 done
+#12 exporting config sha256:1d0d06dd34b212d2694472bf196c9af8072fbcccfc3a97b19ebbc56a119c64d5 done
+#12 exporting attestation manifest sha256:1aa5c1c2de732e01eb8040084e97a327c885956c792acf58e503b3fb5bfbc864 0.0s done
+#12 exporting manifest list sha256:0f7202ceffbed1ca8df418fb2b8c100785e9788e0a05ea86ef0dce1971318663 done
+#12 naming to docker.io/library/courses-platform-access-service:latest done
+#12 unpacking to docker.io/library/courses-platform-access-service:latest 0.0s done
+#12 DONE 0.1s
+
+#13 [courses-service] exporting to image
+#13 exporting layers 0.0s done
+#13 exporting manifest sha256:c0378254a51310014e5212f17f7a65054441f31b1652485d94f12d3587e2a721 done
+#13 exporting config sha256:9570463fdd4555da894f0aa0ab7f30a4d8e53ccc1bc80ffad393f2b1fbb64543 done
+#13 exporting attestation manifest sha256:fdbeb763afba36826dd1153125672a8d26be20585b12746c16afaca7a7f9a5b4 0.0s done
+#13 exporting manifest list sha256:b039d125439f612b99a9f2efd4f0a976d45e98e9f931510a205d217fa31d2cad done
+#13 naming to docker.io/library/courses-platform-courses-service:latest done
+#13 unpacking to docker.io/library/courses-platform-courses-service:latest 0.0s done
+#13 DONE 0.1s
+
+#14 [orders-service] exporting to image
+#14 exporting layers 0.0s done
+#14 exporting manifest sha256:8fb808322fde89f104f3a716037a0b17fc3fe4e937b4b65bbda1155cd4b5070f done
+#14 exporting config sha256:f359ae772d122c28a9fb8d73024d9c7a56319135f4f26610c4d876b6d125c871 done
+#14 exporting attestation manifest sha256:e2da549e66b6c24235afbfdceffbe4d6e93c1ac9b7a60391c00a9c08f901d618 0.0s done
+#14 exporting manifest list sha256:83a269d89d7e35b6293f669e8397a10c670320809b6c6250f8c17d69671aef51 done
+#14 naming to docker.io/library/courses-platform-orders-service:latest done
+#14 unpacking to docker.io/library/courses-platform-orders-service:latest 0.0s done
+#14 DONE 0.1s
+
+#15 [courses-service] resolving provenance for metadata file
+#15 DONE 0.0s
+
+#16 [orders-service] resolving provenance for metadata file
+#16 DONE 0.0s
+
+#17 [access-service] resolving provenance for metadata file
+#17 DONE 0.0s
+
+#18 [users-service] resolving provenance for metadata file
+#18 DONE 0.0s
+ courses-platform-users-service  Built
+ courses-platform-courses-service  Built
+ courses-platform-orders-service  Built
+ courses-platform-access-service  Built
+ Container courses-platform-postgres-1  Recreate
+ Container courses-platform-postgres-1  Recreated
+ Container courses-platform-users-service-1  Recreate
+ Container courses-platform-users-service-1  Recreated
+ Container courses-platform-courses-service-1  Recreate
+ Container courses-platform-courses-service-1  Recreated
+ Container courses-platform-orders-service-1  Recreate
+ Container courses-platform-orders-service-1  Recreated
+ Container courses-platform-access-service-1  Recreate
+ Container courses-platform-access-service-1  Recreated
+ Container courses-platform-postgres-1  Starting
+ Container courses-platform-postgres-1  Started
+ Container courses-platform-postgres-1  Waiting
+ Container courses-platform-postgres-1  Healthy
+ Container courses-platform-users-service-1  Starting
+ Container courses-platform-users-service-1  Started
+ Container courses-platform-postgres-1  Waiting
+ Container courses-platform-users-service-1  Waiting
+ Container courses-platform-postgres-1  Healthy
+ Container courses-platform-users-service-1  Healthy
+ Container courses-platform-courses-service-1  Starting
+ Container courses-platform-courses-service-1  Started
+ Container courses-platform-courses-service-1  Waiting
+ Container courses-platform-courses-service-1  Healthy
+ Container courses-platform-orders-service-1  Starting
+ Container courses-platform-orders-service-1  Started
+ Container courses-platform-orders-service-1  Waiting
+ Container courses-platform-orders-service-1  Healthy
+ Container courses-platform-access-service-1  Starting
+ Container courses-platform-access-service-1  Started
+ Container courses-platform-users-service-1  Waiting
+ Container courses-platform-courses-service-1  Waiting
+ Container courses-platform-orders-service-1  Waiting
+ Container courses-platform-access-service-1  Waiting
+ Container courses-platform-postgres-1  Waiting
+ Container courses-platform-users-service-1  Healthy
+ Container courses-platform-orders-service-1  Healthy
+ Container courses-platform-postgres-1  Healthy
+ Container courses-platform-courses-service-1  Healthy
+ Container courses-platform-access-service-1  Healthy
++ docker compose exec -T -e DEMO_PASSWORD=DemoPassword123! users-service python -m services.seed
+Демонстрационные аккаунты подготовлены; существующие аккаунты не изменены
++ /private/tmp/ma58-fix-env/bin/python tests/check_compose.py
+GET :8001/health -> 200
+GET :8002/health -> 200
+GET :8003/health -> 200
+GET :8004/health -> 200
+POST :8001/api/users/login -> 200
+GET :8001/api/users/me -> 200
+POST :8001/api/users/login -> 200
+POST :8002/api/courses -> 201
+POST :8002/api/courses/35620afb-b3b2-4283-9b52-33193cf43fad/publish -> 403
+POST :8002/api/courses/35620afb-b3b2-4283-9b52-33193cf43fad/submit -> 200
+35620afb-b3b2-4283-9b52-33193cf43fad pending_moderation
+POST :8002/api/courses/35620afb-b3b2-4283-9b52-33193cf43fad/publish -> 200
+35620afb-b3b2-4283-9b52-33193cf43fad published
+GET :8002/api/courses?limit=100&offset=0 -> 200
+POST :8002/api/courses -> 201
+POST :8002/api/courses/2263a5bd-8227-4291-9ce8-2cf6398d0a14/publish -> 403
+POST :8002/api/courses/2263a5bd-8227-4291-9ce8-2cf6398d0a14/submit -> 200
+2263a5bd-8227-4291-9ce8-2cf6398d0a14 pending_moderation
+POST :8002/api/courses/2263a5bd-8227-4291-9ce8-2cf6398d0a14/publish -> 200
+2263a5bd-8227-4291-9ce8-2cf6398d0a14 published
+GET :8002/api/courses?limit=100&offset=0 -> 200
+PASS users + courses: 35620afb-b3b2-4283-9b52-33193cf43fad 2263a5bd-8227-4291-9ce8-2cf6398d0a14
+POST :8001/api/users/login -> 200
+POST :8001/api/users/register -> 201
+POST :8001/api/users/confirm-email -> 200
+POST :8001/api/users/login -> 200
+POST :8003/api/orders -> 201
+9822a23b-f6df-4a8d-b36d-e61a2a1eab62 1990.00 RUB awaiting_payment
+POST :8004/api/access/orders/9822a23b-f6df-4a8d-b36d-e61a2a1eab62 -> 409
+POST :8003/api/orders/9822a23b-f6df-4a8d-b36d-e61a2a1eab62/demo-confirm -> 200
+POST :8004/api/access/orders/9822a23b-f6df-4a8d-b36d-e61a2a1eab62 -> 200
+POST :8003/api/orders -> 201
+53543886-a61e-44c2-b6d1-ae82ff3e8f92 0.00 RUB free
+POST :8004/api/access/orders/53543886-a61e-44c2-b6d1-ae82ff3e8f92 -> 200
+GET :8004/api/access -> 200
+PASS orders + access: 35620afb-b3b2-4283-9b52-33193cf43fad 2263a5bd-8227-4291-9ce8-2cf6398d0a14
++ docker compose -f compose.pr5.yaml up -d --wait
+ Container courses-pr5-rabbitmq-1  Starting
+ Container courses-pr5-rabbitmq-1  Started
+ Container courses-pr5-rabbitmq-1  Waiting
+ Container courses-pr5-rabbitmq-1  Healthy
++ /private/tmp/ma58-fix-env/bin/python -m pytest pr5/test_broker_live.py -v
+============================= test session starts ==============================
+platform darwin -- Python 3.13.7, pytest-8.3.5, pluggy-1.7.0 -- /private/tmp/ma58-fix-env/bin/python
+cachedir: .pytest_cache
+rootdir: /Users/maksimcibizov/Documents/ChatGPT/mirea ссоп/МА5-8_правки/course-platform
+plugins: anyio-4.16.0
+collecting ... collected 10 items
+
+pr5/test_broker_live.py::test_routing[fanout-course.published-expected0] PASSED [ 10%]
+pr5/test_broker_live.py::test_routing[direct-payment.confirmed-expected1] PASSED [ 20%]
+pr5/test_broker_live.py::test_routing[topic-course.published-expected2] PASSED [ 30%]
+pr5/test_broker_live.py::test_exclusive_cannot_be_consumed_by_other_connection PASSED [ 40%]
+pr5/test_broker_live.py::test_auto_delete_after_last_consumer PASSED     [ 50%]
+pr5/test_broker_live.py::test_unacknowledged_delivery_is_requeued PASSED [ 60%]
+pr5/test_broker_live.py::test_individual_queue_binding[1-topic] PASSED   [ 70%]
+pr5/test_broker_live.py::test_individual_queue_binding[2-direct] PASSED  [ 80%]
+pr5/test_broker_live.py::test_individual_queue_binding[3-fanout] PASSED  [ 90%]
+pr5/test_broker_live.py::test_individual_queue_binding[4-direct] PASSED  [100%]
+
+============================== 10 passed in 0.14s ==============================
+PASS: все проверки, включая Docker/PostgreSQL/RabbitMQ.
+Стенд оставлен запущенным; остановка описана в README.md.

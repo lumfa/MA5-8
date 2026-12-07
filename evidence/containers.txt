@@ -1,0 +1,6 @@
+NAME                                 IMAGE                              COMMAND                  SERVICE           CREATED         STATUS                        PORTS
+courses-platform-access-service-1    courses-platform-access-service    "python -m services.…"   access-service    2 minutes ago   Up About a minute (healthy)   127.0.0.1:8004->8000/tcp
+courses-platform-courses-service-1   courses-platform-courses-service   "uvicorn services.co…"   courses-service   2 minutes ago   Up About a minute (healthy)   127.0.0.1:8002->8000/tcp
+courses-platform-orders-service-1    courses-platform-orders-service    "python -m services.…"   orders-service    2 minutes ago   Up About a minute (healthy)   127.0.0.1:8003->8000/tcp
+courses-platform-postgres-1          postgres:16                        "docker-entrypoint.s…"   postgres          2 minutes ago   Up 2 minutes (healthy)        5432/tcp
+courses-platform-users-service-1     courses-platform-users-service     "python -m services.…"   users-service     2 minutes ago   Up About a minute (healthy)   127.0.0.1:8001->8000/tcp

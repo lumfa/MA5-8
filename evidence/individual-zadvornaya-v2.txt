@@ -1,0 +1,9 @@
+$ python -m pr5.lab publish direct --variant 2 --prefix ikbo-66-23_zadvornaya --key payment.confirmed --message order
+CONFIRMED exchange=ikbo-66-23_zadvornaya_direct_events routing_key=payment.confirmed
+$
+
+$ python -m pr5.lab consume direct --variant 2 --prefix ikbo-66-23_zadvornaya --bind payment.confirmed
+READY queue=ikbo-66-23_zadvornaya; Ctrl+C — остановка
+RECEIVED queue=ikbo-66-23_zadvornaya key=payment.confirmed event=d4a43785-47b2-4b84-b786-a748750e046b redelivered=False sleep=5s message
+=order
+ACK queue=ikbo-66-23_zadvornaya

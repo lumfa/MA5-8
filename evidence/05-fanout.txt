@@ -1,0 +1,18 @@
+$ python -m pr5.lab publish fanout --prefix f1945132 --key payment.confirmed --message order-1945132
+CONFIRMED exchange=f1945132_fanout_events routing_key=payment.confirmed
+$
+
+$ python -m pr5.lab consume fanout --subscriber orders --prefix f1945132
+READY queue=f1945132_fanout_orders; Ctrl+C — остановка
+RECEIVED queue=f1945132_fanout_orders key=payment.confirmed event=9d3667a0-05d6-407f-b373-f53d03ba3b1a redelivered=False sleep=0s messag
+e=order-1945132
+ACK queue=f1945132_fanout_orders
+
+The default interactive shell is now zsh.
+To update your account to use zsh, please run `chsh -s /bin/zsh`.
+For more details, please visit https://support.apple.com/kb/HT208050.
+$ python -m pr5.lab consume fanout --subscriber access --prefix f1945132
+READY queue=f1945132_fanout_access; Ctrl+C — остановка
+RECEIVED queue=f1945132_fanout_access key=payment.confirmed event=9d3667a0-05d6-407f-b373-f53d03ba3b1a redelivered=False sleep=0s messag
+e=order-1945132
+ACK queue=f1945132_fanout_access

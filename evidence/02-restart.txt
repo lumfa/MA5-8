@@ -1,0 +1,25 @@
+To update your account to use zsh, please run `chsh -s /bin/zsh`.
+For more details, please visit https://support.apple.com/kb/HT208050.
+$ python -m pr5.lab setup durable --prefix d1945132
+DECLARED d1945132
+$ python -m pr5.lab publish durable --prefix d1945132 --key payment.confirmed --message order-1945132
+CONFIRMED exchange=(default) routing_key=d1945132
+$ /private/tmp/ma58broker/queues
+name messages_ready consumers
+name    messages_ready  consumers
+d1945132        1       0
+d1861281        0       0
+$ /private/tmp/ma58broker/restart
+Shutting down RabbitMQ node ma58@localhost running at PID 22902
+Waiting for PID 22902 to terminate
+RabbitMQ node ma58@localhost running at PID 22902 successfully shut down
+RabbitMQ ready after restart
+$
+
+The default interactive shell is now zsh.
+To update your account to use zsh, please run `chsh -s /bin/zsh`.
+For more details, please visit https://support.apple.com/kb/HT208050.
+$ python -m pr5.lab consume durable --prefix d1945132
+READY queue=d1945132; Ctrl+C — остановка
+RECEIVED queue=d1945132 key=d1945132 event=cfa04221-8f84-4a9e-bb7b-0d74aa892bcc redelivered=False sleep=0s message=order-1945132
+ACK queue=d1945132

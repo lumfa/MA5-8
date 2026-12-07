@@ -1,0 +1,18 @@
+The default interactive shell is now zsh.
+To update your account to use zsh, please run `chsh -s /bin/zsh`.
+For more details, please visit https://support.apple.com/kb/HT208050.
+$ python -m pr5.lab setup durable --prefix d1945132
+DECLARED d1945132
+$ python -m pr5.lab publish durable --prefix d1945132 --key payment.confirmed --message order-1945132
+CONFIRMED exchange=(default) routing_key=d1945132
+$ /private/tmp/ma58broker/queues
+name messages_ready consumers
+name    messages_ready  consumers
+d1945132        1       0
+d1861281        0       0
+$
+
+The default interactive shell is now zsh.
+To update your account to use zsh, please run `chsh -s /bin/zsh`.
+For more details, please visit https://support.apple.com/kb/HT208050.
+$

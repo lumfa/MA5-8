@@ -1,0 +1,39 @@
+{
+  "profile": {
+    "id": "021dd4a5-6012-42d5-88ae-9368d5f2aeb3",
+    "email": "valeria@example.org",
+    "name": "Валерия Задворная",
+    "role": "author",
+    "confirmed": true
+  },
+  "input": {
+    "title": "Алгоритмы на Python",
+    "description": "Поиск и сортировка на практике",
+    "syllabus": "Массивы, графы, сортировки",
+    "price": "2490.00"
+  },
+  "created": {
+    "id": "67307c8b-b075-4c4a-91de-cbff7bc5938b",
+    "author_id": "021dd4a5-6012-42d5-88ae-9368d5f2aeb3",
+    "title": "Алгоритмы на Python",
+    "description": "Поиск и сортировка на практике",
+    "syllabus": "Массивы, графы, сортировки",
+    "price": 2490.0,
+    "currency": "RUB",
+    "status": "draft",
+    "approved_by": null
+  },
+  "submit": "pending_moderation",
+  "publish": "published",
+  "public": {
+    "id": "67307c8b-b075-4c4a-91de-cbff7bc5938b",
+    "author_id": "021dd4a5-6012-42d5-88ae-9368d5f2aeb3",
+    "title": "Алгоритмы на Python",
+    "description": "Поиск и сортировка на практике",
+    "syllabus": "Массивы, графы, сортировки",
+    "price": 2490.0,
+    "currency": "RUB",
+    "status": "published",
+    "approved_by": "f2c8d764-16a4-4ad6-92cd-738986546322"
+  }
+}
